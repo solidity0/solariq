@@ -145,6 +145,7 @@
 #siq-auth .siq-brand-name { font-family: var(--font-display); font-size: 22px; font-weight: 800; color: var(--text); }
 #siq-auth .siq-sub { font-size: 13px; color: var(--text2); margin-bottom: 18px; }
 #siq-auth .form-label { display: block; text-align: center; }
+#siq-auth .form-input { text-align: center; }
 #siq-auth .btn { width: 100%; justify-content: center; margin-top: 6px; }
 #siq-auth .siq-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-top: 14px; font-size: 12px; }
 #siq-auth .siq-links a { color: var(--accent); cursor: pointer; text-decoration: none; }
@@ -243,7 +244,13 @@
         return start(data.user || recoveryUser);
       }
     } catch (err) {
-      msg(err.message || 'Something went wrong. Please try again.', 'err');
+      // Browsers report an unreachable server as "Load failed" / "Failed to fetch"
+      const offline = /load failed|failed to fetch|networkerror|network request failed|fetch/i.test(err.message || '') || err.name === 'TypeError';
+      msg(offline
+        ? (navigator.onLine === false
+          ? 'You appear to be offline. Check your internet connection and try again.'
+          : "Can't reach the SolarIQ server right now. Please try again in a few minutes. If it keeps happening, contact the SolarIQ team.")
+        : (err.message || 'Something went wrong. Please try again.'), 'err');
     } finally {
       btn.disabled = false;
     }

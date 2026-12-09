@@ -1,0 +1,61 @@
+/* SolarIQ Academy */
+.ac-summary { margin-bottom: 16px; }
+.ac-summary-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--text2); margin-bottom: 10px; }
+.ac-summary-row strong { color: var(--text); }
+.ac-bar { height: 7px; border-radius: 6px; background: var(--surface3); overflow: hidden; margin: 8px 0; }
+.ac-bar span { display: block; height: 100%; background: var(--accent); border-radius: 6px; transition: width .25s; }
+.ac-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-bottom: 26px; }
+.ac-course { display: flex; flex-direction: column; gap: 6px; text-align: left; font: inherit; color: inherit; cursor: pointer; width: 100%; margin: 0; }
+.ac-course:hover { border-color: var(--accent); }
+.ac-course-top { display: flex; justify-content: space-between; align-items: center; }
+.ac-course-icon { font-size: 26px; }
+.ac-course-title { font-family: var(--font-display); font-size: 15px; font-weight: 800; color: var(--text); }
+.ac-course-desc { font-size: 13px; color: var(--text2); line-height: 1.55; margin: 0; flex: 1; }
+.ac-course-meta { font-size: 12px; color: var(--text2); }
+.ac-title { font-family: var(--font-display); font-size: 21px; font-weight: 800; color: var(--text); margin: 4px 0 10px; line-height: 1.25; }
+.ac-lesson-kicker { font-size: 12px; font-weight: 600; color: var(--accent); }
+.ac-lessons { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.ac-lesson-row { display: flex; align-items: center; gap: 12px; text-align: left; font: inherit; color: inherit; cursor: pointer; width: 100%; margin: 0; padding: 14px 16px; }
+.ac-lesson-row:hover { border-color: var(--accent); }
+.ac-check { flex: 0 0 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; background: var(--surface3); color: var(--text2); }
+.ac-check.done { background: var(--green); color: #06281a; }
+.ac-lesson-name { display: flex; flex-direction: column; font-size: 14px; font-weight: 600; color: var(--text); }
+.ac-lesson-name small { font-size: 12px; font-weight: 400; color: var(--text2); margin-top: 2px; }
+.ac-cert-btn { margin-top: 10px; }
+.ac-lesson, .ac-quiz { margin-bottom: 16px; }
+.ac-body { font-size: 14.5px; line-height: 1.7; color: var(--text); }
+.ac-body p { margin: 0 0 13px; }
+.ac-body ul, .ac-body ol { margin: 0 0 13px; padding-left: 21px; }
+.ac-body li { margin-bottom: 7px; }
+.ac-body code { font-family: var(--font-body); font-weight: 600; font-size: 13.5px; color: var(--accent); background: rgba(249,115,22,.1); padding: 1px 6px; border-radius: 5px; overflow-wrap: anywhere; }
+.ac-example { background: var(--surface2); border-left: 3px solid var(--accent); border-radius: 6px; padding: 11px 14px; margin: 0 0 14px; font-size: 14px; line-height: 1.75; }
+.ac-warning { background: rgba(240,69,69,.1); border: 1px solid rgba(240,69,69,.5); border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; font-size: 14px; }
+.ac-table-wrap { overflow-x: auto; margin-bottom: 14px; }
+.ac-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ac-table th, .ac-table td { padding: 8px 9px; text-align: left; border-bottom: 1px solid var(--border2); white-space: nowrap; }
+.ac-table td:last-child { white-space: normal; min-width: 90px; }
+.ac-table th { color: var(--text2); font-weight: 700; }
+.ac-diagram { margin: 0 0 16px; }
+.ac-diagram svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+.ac-diagram figcaption { text-align: center; font-size: 12px; color: var(--text2); margin-top: 6px; }
+.ac-box rect { fill: var(--surface2); stroke: var(--border3, #f97316); }
+.ac-label text { fill: var(--text); }
+.ac-note text { fill: var(--text2); }
+.ac-practice { margin-top: 2px; }
+.ac-q { border: none; padding: 0; margin: 0 0 18px; }
+.ac-q legend { font-size: 14px; font-weight: 600; color: var(--text); padding: 0; margin-bottom: 8px; line-height: 1.45; }
+.ac-opt { display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px; margin-bottom: 7px; border: 1px solid var(--border2); border-radius: 8px; font-size: 13.5px; color: var(--text); cursor: pointer; line-height: 1.4; }
+.ac-opt input { margin-top: 2px; flex-shrink: 0; accent-color: var(--accent); }
+.ac-opt.right { border-color: var(--green); background: rgba(16,217,122,.1); }
+.ac-opt.wrong { border-color: #f04545; background: rgba(240,69,69,.1); }
+.ac-why { font-size: 12.5px; line-height: 1.5; margin-top: 3px; color: var(--text2); }
+.ac-result { font-size: 14px; font-weight: 600; padding: 11px 13px; border-radius: 8px; margin-bottom: 12px; }
+.ac-result.right { background: rgba(16,217,122,.12); color: var(--text); }
+.ac-result.wrong { background: rgba(240,69,69,.1); color: var(--text); }
+.ac-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.ac-library-title { font-family: var(--font-display); font-size: 15px; font-weight: 800; color: var(--text); margin-bottom: 12px; }
+@media (max-width: 768px) {
+  .ac-grid { grid-template-columns: 1fr; }
+  .ac-title { font-size: 19px; }
+  .ac-body { font-size: 15px; }
+}

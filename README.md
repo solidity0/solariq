@@ -21,6 +21,14 @@ Hosted on GitHub Pages from the `main` branch. `index.html` redirects to `energy
 
 The default product catalog (models, specs, dealer and user prices) in `energy-audit-system.html` was generated from the workbook's two price-list sheets. Installers can edit it on the Price Lists page.
 
+## Describe the customer's needs
+
+On New Design, installers can type what the customer wants in plain words, for example *"3 bedroom flat in Onitsha, 2 ACs 1.5hp at night, fridge, 6 fans, 15 bulbs, pumping machine 2 hours"*. `describe.js` picks out the appliances, quantities, horsepower, wattages, hours, property type, location, grid hours, client name and phone. It fills the appliance table and builds the quote. It runs entirely in the browser with no AI service, and lists anything it couldn't recognise. Everything stays editable. Saved designs and quotes have an **Edit** button that loads them back into New Design.
+
+## Academy
+
+Free training for electrical and engineering students and for installers. `academy-content.js` holds the courses, lessons and quizzes; `academy.js` handles the screens, progress, practice designs and certificates; `academy.css` holds the styles. Progress is saved with the rest of the signed-in installer's data. A lesson passes with at least two of its three quiz answers correct, and finishing every lesson in a course unlocks a PDF certificate of completion.
+
 ## Cloud database (Supabase)
 
 Each installer signs in with email and password, and their designs, quotes, CRM leads and installer profile are saved to a Supabase database. Row-level security means each account can only see its own data. `cloud-sync.js` handles sign-in and syncing; the app keeps a working copy in the browser so it stays fast and survives short connection drops.

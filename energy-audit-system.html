@@ -77,6 +77,10 @@ window.toggleTheme = function() {
 <script src="config.js"></script>
 <script src="cloud-sync.js"></script>
 <script src="sizing-engine.js"></script>
+<script src="describe.js"></script>
+<script src="academy-content.js"></script>
+<script src="academy.js"></script>
+<link rel="stylesheet" href="academy.css">
 <style>
 
 :root {
@@ -835,6 +839,17 @@ body.light-theme .appl-table tbody tr td { border-bottom-color: #d1d5db; }
 .financing-monthly { font-size: 30px; font-weight: 800; }
 .stat-value, .tier-price, .viz-info-val { font-weight: 800; }
 
+/* Customer brief box on New Design */
+.brief-input { resize: vertical; min-height: 92px; line-height: 1.5; font-size: 14px; }
+.brief-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+#brief-result:not(:empty) { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border2); }
+.brief-found { font-size: 13px; font-weight: 600; color: var(--green); margin-bottom: 8px; }
+.brief-list { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 4px; }
+.brief-list li { font-size: 13px; color: var(--text); display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.brief-list li span { color: var(--text2); font-size: 12px; }
+.brief-warn { font-size: 12.5px; color: #f59e0b; margin: 6px 0; line-height: 1.5; }
+.brief-note { font-size: 12px; color: var(--text2); margin-top: 8px; }
+
 /* Model pickers and itemised accessories in the Equipment Breakdown */
 .equip-select { display: block; width: 100%; max-width: 240px; margin-top: 6px; padding: 5px 8px; background: var(--surface3); border: 1px solid var(--border2); border-radius: 6px; color: var(--text); font-family: var(--font-body); font-size: 11.5px; outline: none; }
 .bom-details { margin: 0 -24px; padding: 6px 24px 10px; border-bottom: 1px solid var(--border); }
@@ -894,7 +909,7 @@ html { touch-action: manipulation; }
       <div class="nav-icon-box" style="background:linear-gradient(135deg,#f59e0b,#d97706)">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
       </div>
-      <span>Learn</span>
+      <span>Academy</span>
     </button>
     <button class="nav-item" onclick="showPage('profile')">
       <div class="nav-icon-box" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed)">
@@ -1177,6 +1192,18 @@ html { touch-action: manipulation; }
           <input type="number" class="form-input" id="grid-hours" value="4" min="0" max="24">
         </div>
 
+      </div>
+
+      <!-- CUSTOMER BRIEF -->
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-title">📝 Describe the Customer's Needs</div>
+        <div style="font-size:12.5px;color:var(--text2);margin:-8px 0 10px">Type what the customer wants in plain words. SolarIQ picks the appliances, sizes and hours, then builds the quote. You can edit everything afterwards.</div>
+        <textarea class="form-input brief-input" id="design-brief" rows="4" placeholder="e.g. 3 bedroom flat in Onitsha: 2 ACs 1.5hp at night, fridge, deep freezer, 6 fans, 15 bulbs, 2 TVs with DSTV, pumping machine 2 hours, wifi 24/7"></textarea>
+        <div class="brief-actions">
+          <button class="btn btn-primary" type="button" onclick="buildFromBrief(true)">✨ Build design &amp; quote</button>
+          <button class="btn btn-secondary" type="button" onclick="buildFromBrief(false)">Fill appliances only</button>
+        </div>
+        <div id="brief-result"></div>
       </div>
 
       <!-- APPLIANCES -->
@@ -1771,11 +1798,15 @@ html { touch-action: manipulation; }
 <!-- EDUCATION PAGE -->
 <div class="page" id="page-learn">
   <button class="back-btn" onclick="goBack()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> Back</button>
-  <div class="page-header">
-    <div class="page-title">📚 Solar Education</div>
-    <div class="page-desc">Everything your clients need to know to get the most from their solar system</div>
+  <div class="page-header" id="academy-header">
+    <div class="page-title">🎓 SolarIQ Academy</div>
+    <div class="page-desc">Free solar training for students and installers: learn, take the quizzes and earn certificates</div>
   </div>
 
+  <div id="academy-root"></div>
+
+  <div id="academy-library">
+  <div class="ac-library-title">📚 Quick Reference</div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
 
     <div class="card">
@@ -1884,6 +1915,7 @@ html { touch-action: manipulation; }
     </div>
 
   </div>
+  </div>
 </div>
 
 <!-- INSTALLER PROFILE PAGE -->
@@ -1955,6 +1987,7 @@ html { touch-action: manipulation; }
     <div id="modal-audit-body"></div>
     <div style="display:flex;gap:10px;margin-top:20px">
       <button class="btn btn-primary" onclick="generateQuoteFromModal()">📄 Generate Quote</button>
+      <button class="btn btn-secondary" onclick="editDesignFromAudit(currentModalAudit)">✏️ Edit Design</button>
       <button class="btn btn-danger" onclick="deleteAuditFromModal()">🗑 Delete</button>
     </div>
   </div>
@@ -1981,6 +2014,7 @@ html { touch-action: manipulation; }
       <div class="modal-title">Client Quote</div>
       <div style="display:flex;gap:8px">
         <button class="btn btn-primary" onclick="downloadPDF()">⬇ Download PDF</button>
+        <button class="btn btn-secondary" onclick="editDesignFromQuote()">✏️ Edit</button>
         <button class="btn btn-danger" onclick="deleteQuoteFromModal()">🗑 Delete</button>
         <button class="btn btn-ghost" onclick="closeModal('quote-modal')">✕</button>
       </div>
@@ -2126,6 +2160,7 @@ let state = {
   activePriceTab: 'user',
   catalog: null,  // null = use DEFAULT_CATALOG
   design: {},     // New Design model picks: { inverterId, invUnits, batteryId, panelId }
+  academy: {},    // Academy progress: { lessons: { id: { passed, score, total, at } }, certName }
 };
 // ============================================================
 // INIT APPLIANCES — ensures state.appliances has a valid
@@ -2198,6 +2233,7 @@ function loadFromStorage() {
         if (state.company.currency === 'USD') state.company.currency = DEFAULT_COMPANY.currency;
       }
       state.customAppliances  = parsed.customAppliances  || [];
+      state.academy           = parsed.academy           || {};
       state.activePriceTab    = parsed.activePriceTab    || 'user';
       // Catalogs saved before the workbook price lists lack model specs — start from the new list
       state.catalog           = parsed.catalogVersion === CATALOG_VERSION ? (parsed.catalog || null) : null;
@@ -2230,6 +2266,7 @@ function saveToStorage() {
     catalog:          state.catalog,
     catalogVersion:   CATALOG_VERSION,
     configVersion:    CONFIG_VERSION,
+    academy:          state.academy || {},
   }));
 }
 
@@ -2532,7 +2569,7 @@ function showPage(id, opts) {
   if (id === 'viz')         renderVisualizations();
   if (id === 'crm')         renderCrmPipeline();
   if (id === 'marketplace') renderMarketplace();
-  if (id === 'learn')       { } // static content, nothing to render
+  if (id === 'learn')       renderAcademy(opts && opts.fromHistory);
   if (id === 'profile')     { renderInstallerProfile(); renderInstallerPreview(); }
 }
 
@@ -2920,6 +2957,7 @@ async function saveAudit() {
     appliances: JSON.parse(JSON.stringify(state.appliances)),
     customAppliances: JSON.parse(JSON.stringify(state.customAppliances || [])),
     savingsInputs,
+    brief: document.getElementById('design-brief')?.value || '',
     design: getDesignChoice(),
     result: r
   };
@@ -3103,6 +3141,7 @@ function buildCurrentAudit() {
     markup:        parseFloat(document.getElementById('markup').value) || 0,
     appliances:       JSON.parse(JSON.stringify(state.appliances)),
     customAppliances: JSON.parse(JSON.stringify(state.customAppliances || [])),
+    brief:         document.getElementById('design-brief')?.value || '',
     design: getDesignChoice(),
     result: calcSystem(state.appliances, {
       markup:      parseFloat(document.getElementById('markup').value) || 0

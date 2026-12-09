@@ -1,10 +1,12 @@
-# Calls the Supabase keep-alive function every 3 days so the free-plan
-# database isn't paused for inactivity. Run it by hand from the Actions tab too.
+# Keeps the free-plan Supabase project active so it isn't paused for inactivity.
+# A ping every 3 days was not enough (the project was paused in Nov 2026), so this runs
+# daily and touches the database, the REST API and the sign-in service.
+# Run it by hand from the Actions tab too.
 name: Supabase keep-alive
 
 on:
   schedule:
-    - cron: "17 6 */3 * *"
+    - cron: "17 6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -20,12 +22,17 @@ jobs:
           SUPABASE_URL: https://gqpgmrightdtwmksxejp.supabase.co
           SUPABASE_KEY: sb_publishable_O2hBOsQicGIJ0xeVivzHUg_NlmzPQrz
         run: |
+          # Database query through the REST API (fails the run if the project is down)
           curl --fail --silent --show-error --retry 3 --retry-delay 20 \
             -X POST "$SUPABASE_URL/rest/v1/rpc/keepalive" \
             -H "apikey: $SUPABASE_KEY" \
             -H "Content-Type: application/json" \
             -d '{}'
           echo
+          # Sign-in service health
+          curl --fail --silent --show-error --retry 3 --retry-delay 20 -o /dev/null \
+            "$SUPABASE_URL/auth/v1/settings" -H "apikey: $SUPABASE_KEY"
+          echo "auth ok"
 
       # GitHub turns off scheduled workflows after 60 days without commits;
       # re-enabling on each run helps keep this one on.
